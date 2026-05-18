@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desbloquear Conteúdo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0f0f0f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:15px;
+}
+
+.container{
+  background:#1c1c1c;
+  padding:25px;
+  border-radius:22px;
+  width:100%;
+  max-width:420px;
+  box-shadow:0 0 25px rgba(0,0,0,.5);
+}
+
+h1{
+  color:#fff;
+  text-align:center;
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.sub{
+  text-align:center;
+  color:#aaa;
+  font-size:13px;
+  margin-bottom:22px;
+}
+
+.progress{
+  height:7px;
+  background:#333;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:#f5c518;
+  transition:.4s;
+}
+
+.task{
+  background:#262626;
+  padding:16px;
+  border-radius:14px;
+  margin-bottom:12px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.task:hover{
+  transform:scale(1.02);
+}
+
+.task.done{
+  background:#123c23;
+}
+
+.task span{
+  color:#fff;
+  font-size:14px;
+  font-weight:500;
+}
+
+.status{
+  float:right;
+  color:#999;
+  font-size:12px;
+}
+
+.loading-bar{
+  position:absolute;
+  bottom:0;
+  left:0;
+  height:3px;
+  width:0%;
+  background:#f5c518;
+  transition:2s linear;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:40px;
+  background:#333;
+  color:#777;
+  font-weight:700;
+  font-size:15px;
+  transition:.3s;
+}
+
+button.active{
+  background:#f5c518;
+  color:#000;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔓 Falta Pouco</h1>
+<p class="sub">Siga os canais e deixe like no vídeo</p>
+
+<div class="progress">
+  <div class="progress-bar" id="bar"></div>
+</div>
+
+<!-- CANAL 1 -->
+<div class="task" data-link="https://www.youtube.com/@isacmodstv">
+  <span>📺 Seguir Canal 1</span>
+  <span class="status">Pendente</span>
+  <div class="loading-bar"></div>
+</div>
+
+<!-- CANAL 2 -->
+<div class="task" data-link="https://www.youtube.com/@isacmodstv2">
+  <span>📺 Seguir Canal 2</span>
+  <span class="status">Pendente</span>
+  <div class="loading-bar"></div>
+</div>
+
+<!-- LIKE VIDEO -->
+<div class="task" data-link="https://youtu.be/8eIEbvu3ru0?si=xKTUEbS6KeQo8zp3">
+  <span>👍 Curtir Vídeo</span>
+  <span class="status">Pendente</span>
+  <div class="loading-bar"></div>
+</div>
+
+<!-- LIKE VIDEO 2 -->
+<div class="task" data-link="https://youtu.be/8eIEbvu3ru0?si=xKTUEbS6KeQo8zp3">
+  <span>❤️ Deixar Like</span>
+  <span class="status">Pendente</span>
+  <div class="loading-bar"></div>
+</div>
+
+<button id="btn" onclick="unlock()">🔒 Concluído</button>
+
+</div>
+
+<script>
+
+let done = 0;
+const total = 4;
+
+document.querySelectorAll(".task").forEach(task=>{
+
+  task.onclick = ()=>{
+
+    if(task.classList.contains("done")) return;
+
+    window.open(task.dataset.link,"_blank");
+
+    let status = task.querySelector(".status");
+    let bar = task.querySelector(".loading-bar");
+
+    status.innerText = "Verificando...";
+    bar.style.width = "100%";
+
+    setTimeout(()=>{
+
+      task.classList.add("done");
+
+      status.innerText = "✔ Feito";
+
+      done++;
+
+      update();
+
+    },2000);
+
+  }
+
+});
+
+function update(){
+
+  document.getElementById("bar").style.width =
+  (done / total * 100) + "%";
+
+  if(done === total){
+
+    let btn = document.getElementById("btn");
+
+    btn.classList.add("active");
+
+    btn.innerText = "🔓 Liberar Acesso";
+
+  }
+
+}
+
+function unlock(){
+
+  if(done === total){
+
+    // LINK FINAL
+    window.location.href = "https://suaads.com/freefire";
+
+  }else{
+
+    alert("Complete todas as etapas!");
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
